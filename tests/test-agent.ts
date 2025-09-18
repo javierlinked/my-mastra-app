@@ -1,4 +1,4 @@
-import { mastra } from './src/mastra/index';
+import { mastra } from '../src/mastra/index';
 
 async function testAgent() {
     console.log('🧪 Quick Agent Test\n');
@@ -36,7 +36,7 @@ async function testAgent() {
 
     // List available agents
     console.log('\n📋 Available agents:');
-    const agentNames = ['weatherAgent', 'ticketAnalyzerAgent', 'knowledgeBaseAgent', 'emailAgent'];
+    const agentNames = ['weatherAgent', 'ticketAnalyzerAgent', 'knowledgeBaseAgent', 'emailAgent'] as const;
     for (const agentName of agentNames) {
         const agent = mastra.getAgent(agentName);
         console.log(`- ${agentName}: ${agent ? '✅ Found' : '❌ Not found'}`);

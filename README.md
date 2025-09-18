@@ -152,8 +152,8 @@ npm install
 #### Option 1: Agent Demo (Works Now)
 ```bash
 # Test individual agents and their capabilities
-pnpm exec tsx demo.ts
-# Or with npm: npx tsx demo.ts
+cd tests && pnpm exec tsx demo.ts
+# Or with npm: cd tests && npx tsx demo.ts
 ```
 
 #### Option 2: Mastra Development Console (Recommended for Workflows)
@@ -170,7 +170,7 @@ pnpm run dev
 #### Option 3: Workflow Demo Script (Experimental)
 ```bash
 # Automated workflow testing (requires server)
-node workflow-demo.js
+cd tests && node workflow-demo.js
 ```
 
 #### Option 4: Custom Integration
@@ -280,8 +280,8 @@ pnpm run dev
 # Or with npm: npm run dev
 
 # In another terminal, run the demo
-pnpm exec tsx demo.ts
-# Or with npm: npx tsx demo.ts
+cd tests && pnpm exec tsx demo.ts
+# Or with npm: cd tests && npx tsx demo.ts
 ```
 
 **2. Example Input:**
@@ -489,7 +489,7 @@ GROQ_API_KEY=your_groq_api_key
 
 This error occurs when trying to run workflows directly in Node.js. **Solution:**
 
-1. **For Agent Testing**: Use `npx tsx demo.ts` - this works perfectly
+1. **For Agent Testing**: Use `cd tests && npx tsx demo.ts` - this works perfectly
 2. **For Workflow Testing**: Use the Mastra development server:
    ```bash
    npm run dev

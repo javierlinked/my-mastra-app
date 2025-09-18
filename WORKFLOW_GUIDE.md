@@ -14,8 +14,8 @@ pnpm run dev
 # Or with npm: npm run dev
 
 # Terminal 2: Run the demo
-pnpm exec tsx demo.ts
-# Or with npm: npx tsx demo.ts
+cd tests && pnpm exec tsx demo.ts
+# Or with npm: cd tests && npx tsx demo.ts
 ```
 
 ### Method 2: Custom Usage
@@ -178,8 +178,8 @@ Input: "I forgot my password, can you help?"
 
 ```bash
 # Run just the customer support demo
-pnpm exec tsx -e "
-import { mastra } from './src/mastra/index';
+cd tests && pnpm exec tsx -e "
+import { mastra } from '../src/mastra/index';
 
 const ticket = {
     ticketId: 'TEST-001',
@@ -194,7 +194,7 @@ mastra.getWorkflow('customerSupportWorkflow')?.execute({inputData: ticket})
   .catch(console.error);
 "
 
-# Or with npm: npx tsx -e "..."
+# Or with npm: cd tests && npx tsx -e "..."
 ```
 
 ---
@@ -231,3 +231,208 @@ The workflow returns a result object with:
 *Last updated: September 9, 2025*  
 *Part of: Mastra Multi-Agent Business Automation*  
 *Maintained by: @javierlinked*
+
+---
+
+# 📝 Content Creation Workflow - Visual Guide
+
+**Part of**: Mastra Multi-Agent Business Automation  
+**Author**: Generated Documentation  
+**Framework**: Mastra v0.15.3 with AI SDK v2
+
+## 🎯 How to Use the Content Creation Workflow
+
+### Method 1: Using the Test Script
+
+```bash
+# Terminal 1: Start the Mastra server
+pnpm run dev
+# Or with npm: npm run dev
+
+# Terminal 2: Run the content workflow test
+pnpm exec tsx test-content-workflow.ts
+# Or with npm: npx tsx test-content-workflow.ts
+```
+
+### Method 2: Custom Usage
+
+```typescript
+import { mastra } from './src/mastra/index';
+
+const contentRequest = {
+    topic: 'Your Content Topic',
+    contentType: 'blog-post', // or 'social-media-post', 'email-newsletter', 'whitepaper', 'report'
+    targetAudience: 'Your Target Audience',
+    tone: 'professional', // or 'casual', 'technical', etc.
+    wordCount: 1000
+};
+
+// Workflows must be executed through the Mastra server
+// See workflow-demo.js for examples of how to call workflows via HTTP
+```
+
+---
+
+## 🔄 Workflow Steps Breakdown
+
+```
+📝 CONTENT REQUEST RECEIVED
+│
+▼
+┌─────────────────────────────────────┐
+│      🔍 STEP 1: RESEARCH TOPIC      │
+├─────────────────────────────────────┤
+│ Agent: Content Research Agent       │
+│ Tool:  Research Tool                │
+│                                     │
+│ ➤ Gathers comprehensive information │
+│ ➤ Identifies key points             │
+│ ➤ Extracts relevant keywords        │
+│ ➤ Finds authoritative sources       │
+└─────────────────────────────────────┘
+│
+▼
+┌─────────────────────────────────────┐
+│     📋 STEP 2: CREATE OUTLINE       │
+├─────────────────────────────────────┤
+│ Agent: Content Creator Agent        │
+│                                     │
+│ ➤ Structures content logically      │
+│ ➤ Defines sections and headings     │
+│ ➤ Plans key points for each section │
+│ ➤ Creates compelling introduction   │
+└─────────────────────────────────────┘
+│
+▼
+┌─────────────────────────────────────┐
+│   ✍️ STEP 3: GENERATE CONTENT       │
+├─────────────────────────────────────┤
+│ Agent: Content Creator Agent        │
+│                                     │
+│ ➤ Writes content based on outline   │
+│ ➤ Maintains consistent tone         │
+│ ➤ Incorporates research findings    │
+│ ➤ Ensures proper structure          │
+└─────────────────────────────────────┘
+│
+▼
+┌─────────────────────────────────────┐
+│   🔍 STEP 4: REVIEW & OPTIMIZE      │
+├─────────────────────────────────────┤
+│ Agent: Content Reviewer Agent       │
+│ Tool:  Content Review Tool          │
+│                                     │
+│ ➤ Analyzes for SEO optimization     │
+│ ➤ Checks readability and flow       │
+│ ➤ Provides improvement suggestions  │
+│ ➤ Optimizes for target audience     │
+└─────────────────────────────────────┘
+│
+▼
+┌─────────────────────────────────────┐
+│   📤 STEP 5: PREPARE PUBLICATION    │
+├─────────────────────────────────────┤
+│ Agent: Content Publisher Agent      │
+│                                     │
+│ ➤ Formats content for publication   │
+│ ➤ Generates metadata and tags       │
+│ ➤ Creates compelling titles         │
+│ ➤ Optimizes for specific platforms  │
+└─────────────────────────────────────┘
+│
+▼
+🎉 WORKFLOW COMPLETE
+```
+
+---
+
+## 🎯 Content Creation Scenarios
+
+### Scenario A: 📊 Business Blog Post
+```
+Input: Topic: "Data Analytics Trends 2025"
+Content Type: "blog-post"
+Target Audience: "Business Executives"
+Tone: "Professional"
+
+Workflow Result:
+├─ Research: Comprehensive industry analysis
+├─ Outline: Executive-focused structure
+├─ Content: 1200-word professional article
+├─ Review: SEO optimized for business terms
+└─ Publish: Ready for company blog platform
+```
+
+### Scenario B: 📱 Social Media Content
+```
+Input: Topic: "New Product Launch"
+Content Type: "social-media-post"
+Target Audience: "Tech Enthusiasts"
+Tone: "Exciting"
+
+Workflow Result:
+├─ Research: Product features and benefits
+├─ Outline: Engaging post structure
+├─ Content: Concise, emoji-rich social post
+├─ Review: Optimized for engagement
+└─ Publish: Formatted for Twitter/LinkedIn
+```
+
+### Scenario C: 📧 Newsletter Article
+```
+Input: Topic: "Monthly Industry Update"
+Content Type: "email-newsletter"
+Target Audience: "Subscribers"
+Tone: "Friendly"
+
+Workflow Result:
+├─ Research: Latest industry developments
+├─ Outline: Newsletter-friendly structure
+├─ Content: Personalized email content
+├─ Review: Optimized for email clients
+└─ Publish: Ready for email marketing platform
+```
+
+---
+
+## 🧪 Testing the Content Creation Workflow
+
+```bash
+# Run the content creation workflow test
+cd tests && pnpm exec tsx test-content-workflow.ts
+# Or with npm: cd tests && npx tsx test-content-workflow.ts
+```
+
+The workflow returns a result object with:
+
+```typescript
+{
+    contentId: string,
+    finalContent: string,
+    metadata: {
+        title: string,
+        wordCount: number,
+        contentType: string,
+        targetAudience: string,
+        description: string,
+        keywords: string[]
+    },
+    workflowComplete: boolean
+}
+```
+
+**Success Indicators:**
+- ✅ `workflowComplete === true` → Content creation process finished
+- 📝 `finalContent` → Generated content ready for use
+- 🏷️ `metadata` → SEO and publishing information
+- 🆔 `contentId` → Unique identifier for the content
+
+---
+
+## 📚 Related Documentation
+
+- 📖 **[README.md](./README.md)** - Full project overview, setup, and architecture
+- 🤖 **Content Research Agent** - Specialized agent for content research
+- ✍️ **Content Creator Agent** - Specialized agent for content generation
+- 🔍 **Content Reviewer Agent** - Specialized agent for content optimization
+- 📤 **Content Publisher Agent** - Specialized agent for content formatting

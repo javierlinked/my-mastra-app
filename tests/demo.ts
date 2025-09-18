@@ -1,5 +1,5 @@
 import 'dotenv/config';
-import { mastra } from './src/mastra/index';
+import { mastra } from '../src/mastra/index';
 
 async function demoCustomerSupportAgents() {
     console.log('🎯 Running Customer Support Agent Demos...\n');
@@ -146,18 +146,60 @@ async function demoWeatherAgent() {
     }
 }
 
+async function demoContentCreationWorkflow() {
+    console.log('\n📝 Running Content Creation Workflow Demo...\n');
+
+    try {
+        const contentWorkflow = mastra.getWorkflow('contentCreationWorkflow');
+
+        if (contentWorkflow) {
+            console.log('🚀 Executing Content Creation Workflow...');
+            
+            const inputData = {
+                topic: 'Sustainable Energy Solutions',
+                contentType: 'blog-post' as const,
+                targetAudience: 'Environmentally conscious consumers',
+                tone: 'educational',
+                wordCount: 800
+            };
+
+            console.log('Input:');
+            console.log(`Topic: ${inputData.topic}`);
+            console.log(`Type: ${inputData.contentType}`);
+            console.log(`Audience: ${inputData.targetAudience}`);
+            console.log('\n' + '='.repeat(60) + '\n');
+
+            const result = await contentWorkflow.execute({
+                inputData
+            });
+
+            console.log('📝 Content Creation Result:');
+            console.log(`Title: ${result.metadata?.title}`);
+            console.log(`Content Length: ${result.finalContent?.split(' ').length} words`);
+            console.log(`SEO Score: ${result.metadata ? 'N/A' : 'N/A'}`);
+            console.log('\n✅ Content creation workflow demo completed!');
+        } else {
+            console.log('❌ Content Creation Workflow not found');
+        }
+    } catch (error) {
+        console.error('❌ Error in content creation demo:', error);
+    }
+}
+
 async function main() {
     console.log('🚀 Mastra Multi-Agent Business Automation Demo\n');
     console.log('This demo showcases:');
     console.log('- Complex customer support automation');
     console.log('- Multi-agent collaboration');
     console.log('- Individual agent capabilities');
-    console.log('- Tool integration\n');
+    console.log('- Tool integration');
+    console.log('- Content creation workflow\n');
     console.log('='.repeat(80) + '\n');
 
-    // Run both demos
+    // Run all demos
     await demoCustomerSupportAgents();
     await demoWeatherAgent();
+    await demoContentCreationWorkflow();
 
     console.log('\n' + '='.repeat(80));
     console.log('🎉 Demo completed! Check the outputs above to see the AI agents in action.');
