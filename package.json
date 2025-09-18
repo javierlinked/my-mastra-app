@@ -8,8 +8,14 @@
     "dev": "mastra dev",
     "build": "mastra build",
     "start": "mastra start",
-    "test-content": "cd tests && tsx test-content-workflow.ts",
-    "demo": "cd tests && tsx demo.ts"
+    "demo": "pnpm exec tsx tests/integration/full-demo.ts",
+    "test-agents": "pnpm exec tsx tests/agents/weather-agent.test.ts && pnpm exec tsx tests/agents/customer-support-agents.test.ts && pnpm exec tsx tests/agents/content-creation-agents.test.ts",
+    "test-workflows": "pnpm exec tsx tests/workflows/customer-support-workflow.test.ts && pnpm exec tsx tests/workflows/content-creation-workflow.test.ts && pnpm exec tsx tests/workflows/weather-workflow.test.ts",
+    "test-weather": "pnpm exec tsx tests/agents/weather-agent.test.ts",
+    "test-support": "pnpm exec tsx tests/agents/customer-support-agents.test.ts",
+    "test-content-agents": "pnpm exec tsx tests/agents/content-creation-agents.test.ts",
+    "test-content": "pnpm exec tsx tests/workflows/content-creation-workflow.test.ts",
+    "test-api": "pnpm exec tsx tests/integration/api-integration.test.ts"
   },
   "keywords": [
     "mastra",
