@@ -14,11 +14,11 @@ async function testWeatherAgent() {
             return;
         }
 
-        // Test with Barcelona
-        console.log(`🌍 Testing weather information for: ${weatherScenarios.barcelona}`);
+        // Test with Buenos Aires
+        console.log(`🌍 Testing weather information for: ${weatherScenarios.buenosaires}`);
         console.log();
 
-        const weatherPrompt = `Please provide weather information and activity suggestions for ${weatherScenarios.barcelona}. Use the weather tool to get current weather data and then suggest appropriate activities.`;
+        const weatherPrompt = `Please provide weather information and activity suggestions for ${weatherScenarios.buenosaires}. Use the weather tool to get current weather data and then suggest appropriate activities.`;
 
         const weatherResponse = await weatherAgent.streamVNext([
             { role: 'user', content: weatherPrompt }

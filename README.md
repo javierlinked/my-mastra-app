@@ -4,7 +4,7 @@ A comprehensive Mastra framework application demonstrating AI-powered business a
 
 **Author**: @javierlinked  
 **Version**: 1.0.0  
-**Framework**: Mastra v0.11.2 with AI SDK v2  
+**Framework**: Mastra v0.15.2 with AI SDK v5  
 **Package Manager**: pnpm (recommended)
 
 ## Features
@@ -20,6 +20,13 @@ A comprehensive Mastra framework application demonstrating AI-powered business a
 - **Email Agent**: Handles customer communications with template-based responses
 - **Customer Support Workflow**: Complete automation from ticket intake to resolution
 
+### 📝 Content Creation System
+- **Content Creator Agent**: Generates original content based on specifications
+- **Content Research Agent**: Researches topics and gathers information
+- **Content Reviewer Agent**: Reviews and provides feedback on content quality
+- **Content Publisher Agent**: Handles content publishing and distribution
+- **Content Creation Workflow**: End-to-end content production process
+
 ## Architecture
 
 The application follows Mastra's composable AI component pattern:
@@ -31,21 +38,28 @@ src/mastra/
 │   ├── weather-agent.ts
 │   ├── ticket-analyzer-agent.ts
 │   ├── knowledge-base-agent.ts
-│   └── email-agent.ts
+│   ├── email-agent.ts
+│   ├── content-creator-agent.ts
+│   ├── content-research-agent.ts
+│   ├── content-reviewer-agent.ts
+│   └── content-publisher-agent.ts
 ├── tools/                   # Reusable functions
 │   ├── weather-tool.ts
 │   ├── ticket-analyzer-tool.ts
 │   ├── knowledge-base-tool.ts
-│   └── email-tool.ts
+│   ├── email-tool.ts
+│   ├── research-tool.ts
+│   └── content-review-tool.ts
 └── workflows/               # Multi-step processes
     ├── weather-workflow.ts
-    └── customer-support-workflow.ts
+    ├── customer-support-workflow.ts
+    └── content-creation-workflow.ts
 ```
 
 ### 🏗️ System Architecture Diagram:
 
 ```mermaid
-graph LR
+graph TD
     subgraph "🎫 Customer Support System"
         A[Customer Ticket] --> B[Ticket Analyzer Agent]
         B --> C[Ticket Analyzer Tool]
@@ -73,25 +87,39 @@ graph LR
         S --> T[Activity Suggestions]
     end
     
+    subgraph "📝 Content Creation System"
+        U[Content Request] --> V[Content Research Agent]
+        V --> W[Research Tool]
+        W --> X[Content Creator Agent]
+        X --> Y[Content Reviewer Agent]
+        Y --> Z[Content Publisher Agent]
+    end
+    
     subgraph "🧠 AI Models"
-        U[Groq Llama-3.3-70b-versatile]
-        B -.-> U
-        E -.-> U
-        H -.-> U
-        Q -.-> U
+        AA[Groq Llama-3.3-70b-versatile]
+        B -.-> AA
+        E -.-> AA
+        H -.-> AA
+        Q -.-> AA
+        V -.-> AA
+        X -.-> AA
+        Y -.-> AA
+        Z -.-> AA
     end
     
     subgraph "💾 Storage"
-        V[(LibSQL Database)]
-        B -.-> V
-        E -.-> V
-        H -.-> V
+        BB[(LibSQL Database)]
+        B -.-> BB
+        E -.-> BB
+        H -.-> BB
+        V -.-> BB
     end
     
     style A fill:#ffcdd2
     style N fill:#c8e6c9
     style O fill:#fff3e0
     style T fill:#e3f2fd
+    style Z fill:#f3e5f5
 ```
 
 ### 🔄 Agent Collaboration Pattern:
@@ -101,31 +129,31 @@ graph LR
 │                    CUSTOMER SUPPORT WORKFLOW                    │
 ├─────────────────────────────────────────────────────────────────┤
 │                                                                 │
-│  📩 Ticket Input                                               │
-│       ↓                                                        │
-│  🤖 Ticket Analyzer Agent ──────┐                             │
+│  📩 Ticket Input                                                │
+│       ↓                                                         │
+│  🤖 Ticket Analyzer Agent  ───────┐                             │
 │       │                          │                             │
-│       │ ┌─────────────────────────▼─────────────────────────┐  │
-│       │ │         ANALYSIS RESULTS                         │  │
-│       │ │  • Sentiment: negative/neutral/positive          │  │
-│       │ │  • Urgency: low/medium/high/critical            │  │
-│       │ │  • Category: Billing/Technical/Account/etc      │  │
-│       │ │  • Keywords: [extracted terms]                   │  │
-│       │ │  • Actions: [recommended steps]                  │  │
-│       │ └─────────────────────────────────────────────────┘  │
-│       ↓                          ↓                             │
-│  📧 Email Agent              🔍 Knowledge Base Agent           │
-│       │                          │                             │
-│       │                          │                             │
-│  📤 Send Acknowledgment     📚 Search Solutions                │
-│       │                          │                             │
-│       └──────────┬─────────────────┘                          │
-│                  ↓                                             │
-│             📧 Email Agent                                     │
-│                  │                                             │
-│            📤 Send Final Response                              │
-│                  │                                             │
-│            ✅ Resolution Complete                              │
+│       │ ┌────────────────────────▼─────────────────────────┐   │
+│       │ │         ANALYSIS RESULTS                         │   │
+│       │ │  • Sentiment: negative/neutral/positive          │   │
+│       │ │  • Urgency: low/medium/high/critical             │   │
+│       │ │  • Category: Billing/Technical/Account/etc       │   │
+│       │ │  • Keywords: [extracted terms]                   │   │
+│       │ │  • Actions: [recommended steps]                  │   │
+│       │ └──────────────────────────────────────────────────┘   │
+│       ↓                          ↓                              │
+│  📧 Email Agent              📚 Knowledge Base Agent             │
+│       │                          │                              │
+│       │                          │                              │
+│  📤 Send Acknowledgment     🔍 Search Solutions                 │
+│       │                          │                              │
+│       └──────────┬───────────────┘                              │
+│                  ↓                                              │
+│             📧 Email Agent                                      │
+│                  │                                              │
+│            📤 Send Final Response                               │
+│                  │                                              │
+│            ✅ Resolution Complete                               │
 │                                                                 │
 └─────────────────────────────────────────────────────────────────┘
 ```
@@ -147,13 +175,11 @@ npm install
 
 ### 🚀 Quick Start - 3 Ways to Use:
 
-### 🚀 Quick Start - 3 Ways to Use:
-
 #### Option 1: Agent Demo (Works Now)
 ```bash
 # Test individual agents and their capabilities
-cd tests && pnpm exec tsx demo.ts
-# Or with npm: cd tests && npx tsx demo.ts
+pnpm run demo
+# Or with npm: npm run demo
 ```
 
 #### Option 2: Mastra Development Console (Recommended for Workflows)
@@ -163,14 +189,14 @@ pnpm run dev
 # Or with npm: npm run dev
 
 # Access the Mastra admin interface at:
-# http://localhost:4000
+# http://localhost:4111
 # Use the web interface to run workflows interactively
 ```
 
 #### Option 3: Workflow Demo Script (Experimental)
 ```bash
 # Automated workflow testing (requires server)
-cd tests && node workflow-demo.js
+pnpm run test-workflows
 ```
 
 #### Option 4: Custom Integration
@@ -242,11 +268,11 @@ graph TD
 ┌─────────────────────────────────────┐
 │ Input: Customer ticket content      │
 │ Agent: Ticket Analyzer Agent        │
-│ Tool: Ticket Analyzer Tool         │
+│ Tool: Ticket Analyzer Tool          │
 │ Output: Sentiment + Urgency + Cat.  │
 └─────────────────────────────────────┘
            ↓
-🔄 STEP 2: Send Acknowledgment  
+📄 STEP 2: Send Acknowledgment  
 ┌─────────────────────────────────────┐
 │ Agent: Email Agent                  │
 │ Tool: Email Tool                    │
@@ -280,8 +306,8 @@ pnpm run dev
 # Or with npm: npm run dev
 
 # In another terminal, run the demo
-cd tests && pnpm exec tsx demo.ts
-# Or with npm: cd tests && npx tsx demo.ts
+pnpm run demo
+# Or with npm: npm run demo
 ```
 
 **2. Example Input:**
@@ -299,12 +325,12 @@ const supportTicket = {
 ```
 🎯 Running Customer Support Workflow Demo...
 
-📝 Processing ticket: TICKET-001
+🔍 Processing ticket: TICKET-001
 👤 Customer: John Doe  
 📧 Email: john.doe@example.com
 💬 Issue: I was charged twice this month, need urgent refund!
 
-════════════════════════════════════════════════════════════
+══════════════════════════════════════════════════════════════
 
 🤖 STEP 1: Analyzing ticket...
    ├─ Sentiment: negative (detected frustration)
@@ -327,7 +353,7 @@ const supportTicket = {
    ├─ Subject: "Solution Provided - Ticket #TICKET-001"  
    └─ Content: Step-by-step refund process
 
-🏁 Workflow Complete: true
+🎉 Workflow Complete: true
 ```
 
 ### Weather Workflow
@@ -336,7 +362,7 @@ The weather workflow takes a city name and provides weather-based activity recom
 **Input:**
 ```json
 {
-  "city": "Barcelona"
+  "city": "Buenos Aires"
 }
 ```
 
@@ -427,6 +453,26 @@ Try these examples to see different workflow paths:
 - Function: Customer communication management
 - Tools: Email Tool (template-based)
 
+### Content Creator Agent
+- Model: Groq Llama-3.3-70b-versatile
+- Function: Original content generation and writing
+- Tools: Content Review Tool
+
+### Content Research Agent
+- Model: Groq Llama-3.3-70b-versatile
+- Function: Topic research and information gathering
+- Tools: Research Tool
+
+### Content Reviewer Agent
+- Model: Groq Llama-3.3-70b-versatile
+- Function: Content quality assessment and feedback
+- Tools: Content Review Tool
+
+### Content Publisher Agent
+- Model: Groq Llama-3.3-70b-versatile
+- Function: Content distribution and publishing
+- Tools: Content Review Tool
+
 ## Development Patterns
 
 ### Adding New Agents
@@ -489,11 +535,11 @@ GROQ_API_KEY=your_groq_api_key
 
 This error occurs when trying to run workflows directly in Node.js. **Solution:**
 
-1. **For Agent Testing**: Use `cd tests && npx tsx demo.ts` - this works perfectly
+1. **For Agent Testing**: Use `pnpm run demo` - this works perfectly
 2. **For Workflow Testing**: Use the Mastra development server:
    ```bash
-   npm run dev
-   # Then visit http://localhost:4000 to run workflows interactively
+   pnpm run dev
+   # Then visit http://localhost:4111 to run workflows interactively
    ```
 
 ### 🔧 Why Workflows Need the Server
@@ -508,18 +554,13 @@ Mastra workflows are designed to run in the Mastra server environment, not direc
 - ✅ Individual agents (`mastra.getAgent()`) - **Now working with upgraded packages!**
 - ✅ Individual tools (imported and called directly)
 - ✅ Agent streaming responses (using `streamVNext`)
+- ✅ Full demo script with `pnpm run demo`
 - ❌ Full workflow execution (needs Mastra server)
-
-### 📦 Package Management (Recently Migrated to pnpm)
-- **Package Manager**: Migrated from npm to pnpm for better performance
-- **AI SDK**: Upgraded to v2.0.18 for AI SDK v2 compatibility  
-- **Core Packages**: All Mastra packages updated to latest versions
-- **TypeScript Execution**: Added tsx for direct TypeScript file execution
-- **Performance**: Faster installs, efficient disk usage, better security
 
 ## Related Documentation
 
-- 📊 **[WORKFLOW_GUIDE.md](./WORKFLOW_GUIDE.md)** - Detailed visual guide for customer support workflow usage
+- **[WORKFLOW_GUIDE.md](./WORKFLOW_GUIDE.md)** - Detailed visual guide for customer support workflow usage
+- **[Demos](./demos/README.md)** - Examples of Mastra flows.
 
 ## Contributing
 

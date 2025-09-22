@@ -2,7 +2,7 @@
 
 **Part of**: Mastra Multi-Agent Business Automation  
 **Author**: @javierlinked  
-**Framework**: Mastra v0.11.2 with AI SDK v2
+**Framework**: Mastra v0.15.2 with AI SDK v5  
 
 ## 🎯 How to Use the Customer Support Workflow
 
@@ -11,11 +11,9 @@
 ```bash
 # Terminal 1: Start the Mastra server
 pnpm run dev
-# Or with npm: npm run dev
 
 # Terminal 2: Run the demo
-cd tests && pnpm exec tsx demo.ts
-# Or with npm: cd tests && npx tsx demo.ts
+cd demos && pnpm exec tsx demo.ts
 ```
 
 ### Method 2: Custom Usage
@@ -50,7 +48,7 @@ const result = await mastra.getWorkflow('customerSupportWorkflow')?.execute({
 │ Agent: Ticket Analyzer Agent        │
 │ Tool:  Ticket Analyzer Tool         │
 │                                     │
-│ ➤ Analyzes sentiment (😠😐😊)       │
+│ ➤ Analyzes sentiment (😠 😐😊)       │
 │ ➤ Determines urgency (🟢🟡🔴⚡)      │
 │ ➤ Categorizes issue type            │
 │ ➤ Extracts keywords                 │
@@ -116,7 +114,7 @@ Input: "I was charged twice this month!"
 │
 ├─ Analysis: Negative sentiment, High urgency, Billing category
 ├─ Acknowledgment: "HIGH PRIORITY" email sent
-├─ Knowledge Base: Finds "Billing Cycle and Payment Methods"  
+├─ Knowledge Base: Finds "Billing Cycle and Payment Methods"
 └─ Resolution: ✅ Solution email with refund process
 ```
 
@@ -125,12 +123,12 @@ Input: "I was charged twice this month!"
 Input: "API returning 500 errors in production!"
 │
 ├─ Analysis: Neutral sentiment, Critical urgency, Technical category
-├─ Acknowledgment: "URGENT" email sent immediately  
+├─ Acknowledgment: "URGENT" email sent immediately
 ├─ Knowledge Base: Finds "Common API Error Codes"
 └─ Resolution: ⚠️ Escalation email (too critical for automated solution)
 ```
 
-### Scenario C: 🔑 Password Reset (Quick Resolution)
+### Scenario C: 🔒 Password Reset (Quick Resolution)
 ```
 Input: "I forgot my password, can you help?"
 │
@@ -178,7 +176,7 @@ Input: "I forgot my password, can you help?"
 
 ```bash
 # Run just the customer support demo
-cd tests && pnpm exec tsx -e "
+cd demos && pnpm exec tsx -e "
 import { mastra } from '../src/mastra/index';
 
 const ticket = {
@@ -194,7 +192,7 @@ mastra.getWorkflow('customerSupportWorkflow')?.execute({inputData: ticket})
   .catch(console.error);
 "
 
-# Or with npm: cd tests && npx tsx -e "..."
+# Or with npm: cd demos && npx tsx -e "..."
 ```
 
 ---
@@ -247,11 +245,10 @@ The workflow returns a result object with:
 ```bash
 # Terminal 1: Start the Mastra server
 pnpm run dev
-# Or with npm: npm run dev
 
 # Terminal 2: Run the content workflow test
-pnpm exec tsx test-content-workflow.ts
-# Or with npm: npx tsx test-content-workflow.ts
+# Terminal 2: Run the content workflow demo
+cd demos && pnpm exec tsx test-content-workflow.ts
 ```
 
 ### Method 2: Custom Usage
@@ -305,7 +302,7 @@ const contentRequest = {
 │
 ▼
 ┌─────────────────────────────────────┐
-│   ✍️ STEP 3: GENERATE CONTENT       │
+│   ✏️ STEP 3: GENERATE CONTENT       │
 ├─────────────────────────────────────┤
 │ Agent: Content Creator Agent        │
 │                                     │
@@ -317,7 +314,7 @@ const contentRequest = {
 │
 ▼
 ┌─────────────────────────────────────┐
-│   🔍 STEP 4: REVIEW & OPTIMIZE      │
+│   📖 STEP 4: REVIEW & OPTIMIZE      │
 ├─────────────────────────────────────┤
 │ Agent: Content Reviewer Agent       │
 │ Tool:  Content Review Tool          │
@@ -398,9 +395,8 @@ Workflow Result:
 ## 🧪 Testing the Content Creation Workflow
 
 ```bash
-# Run the content creation workflow test
-cd tests && pnpm exec tsx test-content-workflow.ts
-# Or with npm: cd tests && npx tsx test-content-workflow.ts
+# Run the content creation workflow demo
+cd demos && pnpm exec tsx test-content-workflow.ts
 ```
 
 The workflow returns a result object with:
@@ -426,13 +422,3 @@ The workflow returns a result object with:
 - 📝 `finalContent` → Generated content ready for use
 - 🏷️ `metadata` → SEO and publishing information
 - 🆔 `contentId` → Unique identifier for the content
-
----
-
-## 📚 Related Documentation
-
-- 📖 **[README.md](./README.md)** - Full project overview, setup, and architecture
-- 🤖 **Content Research Agent** - Specialized agent for content research
-- ✍️ **Content Creator Agent** - Specialized agent for content generation
-- 🔍 **Content Reviewer Agent** - Specialized agent for content optimization
-- 📤 **Content Publisher Agent** - Specialized agent for content formatting

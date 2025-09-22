@@ -48,4 +48,4 @@ To test the workflow:
 1. Start the Mastra server: `npm run dev`
 2. Run the test script: `npm run test-content` (from the root directory)
 
-The workflow will be available through the Mastra admin interface at http://localhost:4000
+The workflow will be available through the Mastra admin interface at http://localhost:4111

@@ -1,6 +1,6 @@
 import { spawn, ChildProcess } from 'child_process';
 
-export const MASTRA_SERVER_URL = 'http://localhost:4000';
+export const MASTRA_SERVER_URL = 'http://localhost:4111';
 export const WORKFLOW_ENDPOINT = '/api/workflows';
 
 /**

@@ -23,7 +23,7 @@ async function runFullDemo() {
         console.log('✅ All agent tests completed successfully!');
         console.log('💡 Note: Individual agent capabilities demonstrated');
         console.log('💡 Full workflows available through: pnpm run dev');
-        console.log('💡 Web interface: http://localhost:4000');
+        console.log('💡 Web interface: http://localhost:4111');
 
     } catch (error) {
         console.error('❌ Demo failed:', error.message);

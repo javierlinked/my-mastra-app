@@ -1,21 +1,20 @@
 {
-  "name": "my-mastra-app",
+  "name": "@javierlinked/my-mastra-app",
   "version": "1.0.0",
   "description": "Mastra Multi-Agent Business Automation - AI-powered business automation through specialized agents, tools, and orchestrated workflows",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "mastra dev",
     "build": "mastra build",
     "start": "mastra start",
-    "demo": "pnpm exec tsx tests/integration/full-demo.ts",
-    "test-agents": "pnpm exec tsx tests/agents/weather-agent.test.ts && pnpm exec tsx tests/agents/customer-support-agents.test.ts && pnpm exec tsx tests/agents/content-creation-agents.test.ts",
-    "test-workflows": "pnpm exec tsx tests/workflows/customer-support-workflow.test.ts && pnpm exec tsx tests/workflows/content-creation-workflow.test.ts && pnpm exec tsx tests/workflows/weather-workflow.test.ts",
-    "test-weather": "pnpm exec tsx tests/agents/weather-agent.test.ts",
-    "test-support": "pnpm exec tsx tests/agents/customer-support-agents.test.ts",
-    "test-content-agents": "pnpm exec tsx tests/agents/content-creation-agents.test.ts",
-    "test-content": "pnpm exec tsx tests/workflows/content-creation-workflow.test.ts",
-    "test-api": "pnpm exec tsx tests/integration/api-integration.test.ts"
+    "demo": "pnpm exec tsx demos/integration/full-demo.ts",
+    "test-agents": "pnpm exec tsx demos/agents/weather-agent.test.ts && pnpm exec tsx demos/agents/customer-support-agents.test.ts && pnpm exec tsx demos/agents/content-creation-agents.test.ts",
+    "test-workflows": "pnpm exec tsx demos/workflows/customer-support-workflow.test.ts && pnpm exec tsx demos/workflows/content-creation-workflow.test.ts && pnpm exec tsx demos/workflows/weather-workflow.test.ts",
+    "test-weather": "pnpm exec tsx demos/agents/weather-agent.test.ts",
+    "test-support": "pnpm exec tsx demos/agents/customer-support-agents.test.ts",
+    "test-content-agents": "pnpm exec tsx demos/agents/content-creation-agents.test.ts",
+    "test-content": "pnpm exec tsx demos/workflows/content-creation-workflow.test.ts",
+    "test-api": "pnpm exec tsx demos/integration/api-integration.test.ts"
   },
   "keywords": [
     "mastra",
@@ -51,5 +50,6 @@
     "mastra": "^0.11.2",
     "tsx": "^4.20.5",
     "typescript": "^5.9.2"
-  }
+  },
+  "packageManager": "pnpm@10.17.0+sha512.fce8a3dd29a4ed2ec566fb53efbb04d8c44a0f05bc6f24a73046910fb9c3ce7afa35a0980500668fa3573345bd644644fa98338fa168235c80f4aa17aa17fbef"
 }
