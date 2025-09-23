@@ -12,8 +12,8 @@
 # Terminal 1: Start the Mastra server
 pnpm run dev
 
-# Terminal 2: Run the demo
-cd demos && pnpm exec tsx demo.ts
+# Terminal 2: Use the admin interface at http://localhost:4111
+# to execute workflows interactively
 ```
 
 ### Method 2: Custom Usage
@@ -49,7 +49,7 @@ const result = await mastra.getWorkflow('customerSupportWorkflow')?.execute({
 │ Tool:  Ticket Analyzer Tool         │
 │                                     │
 │ ➤ Analyzes sentiment (😠 😐😊)       │
-│ ➤ Determines urgency (🟢🟡🔴⚡)      │
+│ ➤ Determines urgency (🟢🟡🔴⚡)       │
 │ ➤ Categorizes issue type            │
 │ ➤ Extracts keywords                 │
 │ ➤ Estimates resolution time         │
@@ -175,24 +175,18 @@ Input: "I forgot my password, can you help?"
 ## 🧪 Testing Commands
 
 ```bash
-# Run just the customer support demo
-cd demos && pnpm exec tsx -e "
-import { mastra } from '../src/mastra/index';
+# Start the Mastra server and use the admin interface
+pnpm run dev
 
-const ticket = {
-    ticketId: 'TEST-001',
-    customerEmail: 'test@example.com',
-    customerName: 'Test Customer',
-    ticketContent: 'I need help with billing',
-    customerHistory: 'New customer'
-};
-
-mastra.getWorkflow('customerSupportWorkflow')?.execute({inputData: ticket})
-  .then(result => console.log('Result:', result))
-  .catch(console.error);
-"
-
-# Or with npm: cd demos && npx tsx -e "..."
+# Then access http://localhost:4111 to execute workflows
+# with test data like:
+# {
+#   "ticketId": "TEST-001",
+#   "customerEmail": "test@example.com",
+#   "customerName": "Test Customer",
+#   "ticketContent": "I need help with billing",
+#   "customerHistory": "New customer"
+# }
 ```
 
 ---
@@ -246,9 +240,8 @@ The workflow returns a result object with:
 # Terminal 1: Start the Mastra server
 pnpm run dev
 
-# Terminal 2: Run the content workflow test
-# Terminal 2: Run the content workflow demo
-cd demos && pnpm exec tsx test-content-workflow.ts
+# Terminal 2: Access the admin interface at http://localhost:4111
+# to execute the content creation workflow interactively
 ```
 
 ### Method 2: Custom Usage
@@ -395,8 +388,8 @@ Workflow Result:
 ## 🧪 Testing the Content Creation Workflow
 
 ```bash
-# Run the content creation workflow demo
-cd demos && pnpm exec tsx test-content-workflow.ts
+# Access the Mastra admin interface to execute the workflow
+# http://localhost:4111
 ```
 
 The workflow returns a result object with:

@@ -4,7 +4,7 @@ A comprehensive Mastra framework application demonstrating AI-powered business a
 
 **Author**: @javierlinked  
 **Version**: 1.0.0  
-**Framework**: Mastra v0.15.2 with AI SDK v5  
+**Framework**: Mastra v0.17.1 with AI SDK v5  
 **Package Manager**: pnpm (recommended)
 
 ## Features
@@ -173,16 +173,7 @@ pnpm install
 npm install
 ```
 
-### 🚀 Quick Start - 3 Ways to Use:
-
-#### Option 1: Agent Demo (Works Now)
-```bash
-# Test individual agents and their capabilities
-pnpm run demo
-# Or with npm: npm run demo
-```
-
-#### Option 2: Mastra Development Console (Recommended for Workflows)
+#### Option 1: Mastra Development Console (Recommended for Workflows)
 ```bash
 # Start interactive development server
 pnpm run dev
@@ -193,13 +184,7 @@ pnpm run dev
 # Use the web interface to run workflows interactively
 ```
 
-#### Option 3: Workflow Demo Script (Experimental)
-```bash
-# Automated workflow testing (requires server)
-pnpm run test-workflows
-```
-
-#### Option 4: Custom Integration
+#### Option 3: Custom Integration
 ```typescript
 import { mastra } from './src/mastra/index';
 
@@ -560,7 +545,6 @@ Mastra workflows are designed to run in the Mastra server environment, not direc
 ## Related Documentation
 
 - **[WORKFLOW_GUIDE.md](./WORKFLOW_GUIDE.md)** - Detailed visual guide for customer support workflow usage
-- **[Demos](./demos/README.md)** - Examples of Mastra flows.
 
 ## Contributing
 
