@@ -7,6 +7,8 @@ A comprehensive Mastra framework application demonstrating AI-powered business a
 **Framework**: Mastra v0.17.1 with AI SDK v5  
 **Package Manager**: pnpm (recommended)
 
+![Workflow Diagram](./resources/workflow.png)
+
 ## Features
 
 ### 🌤️ Weather Intelligence System
@@ -544,7 +546,7 @@ Mastra workflows are designed to run in the Mastra server environment, not direc
 
 ## Related Documentation
 
-- **[WORKFLOW_GUIDE.md](./WORKFLOW_GUIDE.md)** - Detailed visual guide for customer support workflow usage
+- **[WORKFLOW_GUIDE.md](./resources/WORKFLOW_GUIDE.md)** - Detailed visual guide for customer support workflow usage
 
 ## Contributing
 
