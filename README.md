@@ -4,7 +4,7 @@ A comprehensive Mastra framework application demonstrating AI-powered business a
 
 **Author**: @javierlinked  
 **Version**: 1.0.0  
-**Framework**: Mastra v0.17.1 with AI SDK v5  
+**Framework**: Mastra v0.18.0 with AI SDK v2.0.22  
 **Package Manager**: pnpm (recommended)
 
 ![Workflow Diagram](./resources/workflow.png)
@@ -58,107 +58,6 @@ src/mastra/
     └── content-creation-workflow.ts
 ```
 
-### 🏗️ System Architecture Diagram:
-
-```mermaid
-graph TD
-    subgraph "🎫 Customer Support System"
-        A[Customer Ticket] --> B[Ticket Analyzer Agent]
-        B --> C[Ticket Analyzer Tool]
-        C --> D[Analysis Results]
-        
-        D --> E[Email Agent]
-        E --> F[Email Tool]
-        F --> G[Acknowledgment Sent]
-        
-        D --> H[Knowledge Base Agent] 
-        H --> I[Knowledge Base Tool]
-        I --> J[Solution Found]
-        
-        J --> K[Email Agent]
-        K --> L[Email Tool]
-        L --> M{Decision}
-        M -->|Solved| N[Solution Email]
-        M -->|Complex| O[Escalation Email]
-    end
-    
-    subgraph "🌤️ Weather System"
-        P[Location Request] --> Q[Weather Agent]
-        Q --> R[Weather Tool]
-        R --> S[Weather Data]
-        S --> T[Activity Suggestions]
-    end
-    
-    subgraph "📝 Content Creation System"
-        U[Content Request] --> V[Content Research Agent]
-        V --> W[Research Tool]
-        W --> X[Content Creator Agent]
-        X --> Y[Content Reviewer Agent]
-        Y --> Z[Content Publisher Agent]
-    end
-    
-    subgraph "🧠 AI Models"
-        AA[Groq Llama-3.3-70b-versatile]
-        B -.-> AA
-        E -.-> AA
-        H -.-> AA
-        Q -.-> AA
-        V -.-> AA
-        X -.-> AA
-        Y -.-> AA
-        Z -.-> AA
-    end
-    
-    subgraph "💾 Storage"
-        BB[(LibSQL Database)]
-        B -.-> BB
-        E -.-> BB
-        H -.-> BB
-        V -.-> BB
-    end
-    
-    style A fill:#ffcdd2
-    style N fill:#c8e6c9
-    style O fill:#fff3e0
-    style T fill:#e3f2fd
-    style Z fill:#f3e5f5
-```
-
-### 🔄 Agent Collaboration Pattern:
-
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                    CUSTOMER SUPPORT WORKFLOW                    │
-├─────────────────────────────────────────────────────────────────┤
-│                                                                 │
-│  📩 Ticket Input                                                │
-│       ↓                                                         │
-│  🤖 Ticket Analyzer Agent  ───────┐                             │
-│       │                          │                             │
-│       │ ┌────────────────────────▼─────────────────────────┐   │
-│       │ │         ANALYSIS RESULTS                         │   │
-│       │ │  • Sentiment: negative/neutral/positive          │   │
-│       │ │  • Urgency: low/medium/high/critical             │   │
-│       │ │  • Category: Billing/Technical/Account/etc       │   │
-│       │ │  • Keywords: [extracted terms]                   │   │
-│       │ │  • Actions: [recommended steps]                  │   │
-│       │ └──────────────────────────────────────────────────┘   │
-│       ↓                          ↓                              │
-│  📧 Email Agent              📚 Knowledge Base Agent             │
-│       │                          │                              │
-│       │                          │                              │
-│  📤 Send Acknowledgment     🔍 Search Solutions                 │
-│       │                          │                              │
-│       └──────────┬───────────────┘                              │
-│                  ↓                                              │
-│             📧 Email Agent                                      │
-│                  │                                              │
-│            📤 Send Final Response                               │
-│                  │                                              │
-│            ✅ Resolution Complete                               │
-│                                                                 │
-└─────────────────────────────────────────────────────────────────┘
-```
 
 ## Getting Started
 
@@ -186,7 +85,7 @@ pnpm run dev
 # Use the web interface to run workflows interactively
 ```
 
-#### Option 3: Custom Integration
+#### Option 2: Custom Integration
 ```typescript
 import { mastra } from './src/mastra/index';
 
@@ -286,15 +185,26 @@ graph TD
 
 #### 🚀 Quick Start Guide:
 
-**1. Run the Demo:**
+**1. Test the Workflows:**
 ```bash
 # Start the development server
 pnpm run dev
 # Or with npm: npm run dev
 
-# In another terminal, run the demo
+# In another terminal, run the demo script
 pnpm run demo
 # Or with npm: npm run demo
+
+# Alternatively, access the Mastra admin interface at:
+# http://localhost:4111
+# Use the web interface to run workflows interactively
+#
+# RestAPI is callable at:
+# http://localhost:4111/api
+# 
+# and documented here:
+# http://localhost:4111/swagger-ui 
+
 ```
 
 **2. Example Input:**
@@ -522,9 +432,14 @@ GROQ_API_KEY=your_groq_api_key
 
 This error occurs when trying to run workflows directly in Node.js. **Solution:**
 
-1. **For Agent Testing**: Use `pnpm run demo` - this works perfectly
-2. **For Workflow Testing**: Use the Mastra development server:
+1. **For Agent Testing**: Test individual agents using the Mastra development server
+2. **For Workflow Testing**: Use the demo script or Mastra development server:
    ```bash
+   # Option 1: Use the demo script
+   pnpm run dev  # Start server first
+   pnpm run demo # Run demo in another terminal
+   
+   # Option 2: Use the admin interface
    pnpm run dev
    # Then visit http://localhost:4111 to run workflows interactively
    ```
@@ -541,8 +456,9 @@ Mastra workflows are designed to run in the Mastra server environment, not direc
 - ✅ Individual agents (`mastra.getAgent()`) - **Now working with upgraded packages!**
 - ✅ Individual tools (imported and called directly)
 - ✅ Agent streaming responses (using `streamVNext`)
-- ✅ Full demo script with `pnpm run demo`
-- ❌ Full workflow execution (needs Mastra server)
+- ✅ HTTP calls to workflows via the demo script (`pnpm run demo`)
+- ✅ Testing through Mastra development server at http://localhost:4111
+- ❌ Direct workflow execution (needs Mastra server)
 
 ## Related Documentation
 

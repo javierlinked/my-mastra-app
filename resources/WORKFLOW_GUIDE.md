@@ -2,17 +2,17 @@
 
 **Part of**: Mastra Multi-Agent Business Automation  
 **Author**: @javierlinked  
-**Framework**: Mastra v0.15.2 with AI SDK v5  
+**Framework**: Mastra v0.18.0 with AI SDK v2.0.22  
 
 ## 🎯 How to Use the Customer Support Workflow
 
-### Method 1: Using the Demo Script
+### Method 1: Using the Mastra Development Server
 
 ```bash
-# Terminal 1: Start the Mastra server
+# Start the Mastra server
 pnpm run dev
 
-# Terminal 2: Use the admin interface at http://localhost:4111
+# Then access the admin interface at http://localhost:4111
 # to execute workflows interactively
 ```
 
@@ -220,7 +220,7 @@ The workflow returns a result object with:
 
 ---
 
-*Last updated: September 9, 2025*  
+*Last updated: September 26, 2025*  
 *Part of: Mastra Multi-Agent Business Automation*  
 *Maintained by: @javierlinked*
 
@@ -229,18 +229,18 @@ The workflow returns a result object with:
 # 📝 Content Creation Workflow - Visual Guide
 
 **Part of**: Mastra Multi-Agent Business Automation  
-**Author**: Generated Documentation  
-**Framework**: Mastra v0.15.3 with AI SDK v2
+**Author**: @javierlinked  
+**Framework**: Mastra v0.18.0 with AI SDK v2.0.22
 
 ## 🎯 How to Use the Content Creation Workflow
 
-### Method 1: Using the Test Script
+### Method 1: Using the Mastra Development Server
 
 ```bash
-# Terminal 1: Start the Mastra server
+# Start the Mastra server
 pnpm run dev
 
-# Terminal 2: Access the admin interface at http://localhost:4111
+# Then access the admin interface at http://localhost:4111
 # to execute the content creation workflow interactively
 ```
 
@@ -258,7 +258,7 @@ const contentRequest = {
 };
 
 // Workflows must be executed through the Mastra server
-// See workflow-demo.js for examples of how to call workflows via HTTP
+// Use the admin interface at http://localhost:4111 to run workflows
 ```
 
 ---
